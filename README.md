@@ -287,16 +287,12 @@ the member). The values are equal, but their bits differ.
 CASIM is (C) Crown Copyright, Met Office, and is distributed under the BSD
 3-Clause licence (`LICENCE` and `COPYRIGHT.txt` at the top of the
 repository). `mphys_radar_mod.f90` is Met Office code with its own Crown
-copyright notice, which refers to `COPYRIGHT.txt`. The licence of the
-driver's own files is to be added by the authors before release.
+copyright notice, which refers to `COPYRIGHT.txt`. 
 
 ## How this version was made
 
 This public version was prepared from the development driver with the help
-of an AI coding assistant. Code for other platforms and unused options was
-removed, and comments and messages were edited. The numerical code was not
-changed, and every step was checked by bit-for-bit regression tests against
-the outputs of the original driver.
+of Claude.
 
 ## References
 
