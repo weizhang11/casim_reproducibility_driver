@@ -1,0 +1,63 @@
+! Case columns: four published cases, each lifted by a prescribed updraft
+! (driver_cases.F90).  Each column of a case is one ensemble member: 20 x 30
+! columns give every case 150 members (nx*ny must be a multiple of 4).
+!
+! Second configuration: droplets activated from aerosol (Abdul-Razzak and
+! Ghan, as adapted by Gordon et al. 2020), with CASIM's aerosol processing
+! off, as in the CASIM-GLOMAP set-up of Gordon et al. (2020, ACP 20, 10997).
+! See input_cases.lst for the main configuration (fixed droplet number).
+&driver_nml
+  nx = 20
+  ny = 30
+  dt          = 10.0
+  nsteps      = 720               ! 2 h: 1 h of lift (the updraft pulse), then 1 h without
+  diag_freq   = 30
+  output_freq = 30
+  validation_output = .true.
+  output_file = 'casim_cases_aero.nc'
+  mphys_option   = 22222
+  aerosol_option = 3
+  ! No aerosol processing: activation always sees the background aerosol.
+  ! With processing (3), activation strips each mode of its mass but little
+  ! of its number; after a while CASIM finds no aerosol to activate, and
+  ! rain sweeps up the droplets left (RICO, LBA: a few droplets per kg).
+  process_level  = 0
+  iopt_act       = 3
+
+  ! Shared stretched grid: 50 m layers up to 2 km, then growing to 500 m at 18 km
+  l_cases = .true.
+  z_top  = 18000.0
+  dz_low = 50.0
+  z_low  = 2000.0
+  dz_top = 500.0
+
+  case_file(1) = 'cases/bomex.nml'
+  case_file(2) = 'cases/rico.nml'
+  case_file(3) = 'cases/isdac.nml'
+  case_file(4) = 'cases/lba.nml'
+  case_weight(1:4) = 1.0, 1.0, 1.0, 1.0
+
+  ! Default aerosol of every case that does not set its own (numbers per m3)
+  aero_aitken_N_init = 5.0e7
+  aero_accum_N_init  = 1.0e8
+  aero_coarse_N_init = 1.0e6
+  dust_coarse_N_init = 1.0e5
+  aero_aitken_rm = 2.0e-8
+  aero_accum_rm  = 5.0e-8
+  aero_coarse_rm = 5.0e-7
+  dust_coarse_rm = 5.0e-7
+  aero_kappa = 0.5
+
+  ! In-run ensemble: off here; e.g. 1.0e-14 for theta and vapour
+  ens_theta_rel = 0.0
+  ens_qv_rel    = 0.0
+  ens_seed      = 0
+
+  ! Full profiles of every member at these times (s), each an output time;
+  ! the column summaries of every member are always written
+  ! member_profile_times = 1800.0, 3600.0, 5400.0, 7200.0
+
+  ! CASIM's own rate of every process for every member (needs
+  ! l_subseds_maxv = .false., CASIM's default)
+  process_rate_output = .true.
+/

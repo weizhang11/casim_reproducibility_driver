@@ -1,0 +1,7 @@
+build/
+build_*/
+casim_driver
+casim_driver_*
+*.nc
+__pycache__/
+.DS_Store

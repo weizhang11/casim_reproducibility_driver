@@ -1,0 +1,50 @@
+! Case columns: four published cases, each lifted by a prescribed updraft
+! (driver_cases.F90).  Each column of a case is one ensemble member: 20 x 30
+! columns give every case 150 members (nx*ny must be a multiple of 4).
+!
+! Main configuration: fixed droplet number, as in the candidate operational
+! RAL3 configuration of CASIM (Field et al. 2023, QJRMS 149, Table 1).  No
+! aerosol is used.  See input_cases_aero.lst for activation from aerosol.
+&driver_nml
+  nx = 20
+  ny = 30
+  dt          = 10.0
+  nsteps      = 720               ! 2 h: 1 h of lift (the updraft pulse), then 1 h without
+  diag_freq   = 30
+  output_freq = 30
+  validation_output = .true.
+  output_file = 'casim_cases.nc'
+  mphys_option   = 22222
+  aerosol_option = 0
+  process_level  = 0
+  iopt_act       = 0
+  ! Droplet number set when cloud forms (/kg), the same for all four cases
+  ! (CASIM's default value, set here so the test does not depend on it)
+  fixed_droplet_number = 150.0e6
+
+  ! Shared stretched grid: 50 m layers up to 2 km, then growing to 500 m at 18 km
+  l_cases = .true.
+  z_top  = 18000.0
+  dz_low = 50.0
+  z_low  = 2000.0
+  dz_top = 500.0
+
+  case_file(1) = 'cases/bomex.nml'
+  case_file(2) = 'cases/rico.nml'
+  case_file(3) = 'cases/isdac.nml'
+  case_file(4) = 'cases/lba.nml'
+  case_weight(1:4) = 1.0, 1.0, 1.0, 1.0
+
+  ! In-run ensemble: off here; e.g. 1.0e-14 for theta and vapour
+  ens_theta_rel = 0.0
+  ens_qv_rel    = 0.0
+  ens_seed      = 0
+
+  ! Full profiles of every member at these times (s), each an output time;
+  ! the column summaries of every member are always written
+  ! member_profile_times = 1800.0, 3600.0, 5400.0, 7200.0
+
+  ! CASIM's own rate of every process for every member (needs
+  ! l_subseds_maxv = .false., CASIM's default)
+  process_rate_output = .true.
+/

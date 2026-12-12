@@ -1,0 +1,16 @@
+! bomex: written by make_cases.py; edit that script, not this file.
+! theta = thetal and qv = total water (converted to a mixing ratio).
+! Above 3000 m: dry, theta rising at dthetadz_above.
+&case_nml
+  name   = 'bomex'
+  source = 'Siebesma et al. 2003, JAS 60, 1201 (BOMEX)'
+  p_sfc  = 101500.0
+  ! updraft: lifts the air below w_ztop by 400 m over the pulse
+  w_max = 0.1745,  w_t1 = 3600.0,  w_ztop = 2000.0,  w_dz_taper = 1000.0
+  z_in =
+    0.000, 520.000, 1480.000, 2000.000, 3000.000,
+  theta_in =
+    298.7000, 298.7000, 302.4000, 308.2000, 311.8500,
+  qv_in =
+    1.729400e-02, 1.657009e-02, 1.081573e-02, 4.217714e-03, 3.009027e-03,
+/

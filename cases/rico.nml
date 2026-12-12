@@ -1,0 +1,16 @@
+! rico: written by make_cases.py; edit that script, not this file.
+! theta = thetal and qv = total water (converted to a mixing ratio).
+! Above 4000 m: dry, theta rising at dthetadz_above.
+&case_nml
+  name   = 'rico'
+  source = 'vanZanten et al. 2011, JAMES 3, M06001 (RICO)'
+  p_sfc  = 101540.0
+  ! updraft: lifts the air below w_ztop by 1500 m over the pulse
+  w_max = 0.6545,  w_t1 = 3600.0,  w_ztop = 3000.0,  w_dz_taper = 1000.0
+  z_in =
+    0.000, 740.000, 3260.000, 4000.000,
+  theta_in =
+    297.9000, 297.9000, 312.6644, 317.0000,
+  qv_in =
+    1.626016e-02, 1.399310e-02, 2.405774e-03, 1.803246e-03,
+/
